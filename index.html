@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas & Happy New Year</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Alex Brush, Cormorant Garamond, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --crimson-deep: #5c0f18;
+      --crimson-rich: #8b1a24;
+      --pine-dark: #0d3326;
+      --pine-mid: #164b38;
+      --gold-light: #f6e29c;
+      --gold-mid: #d4af37;
+      --gold-dark: #9c7618;
+      --cream: #fbf5e6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 50% 20%, #7d1722 0%, #440a11 55%, #1d0508 100%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .font-script {
+      font-family: 'Alex Brush', cursive;
+    }
+
+    .font-serif-card {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Gold shimmer text */
+    .gold-text {
+      background: linear-gradient(135deg, #fff1b8 0%, #e5be4b 38%, #b98b1c 68%, #f9e6a5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35));
+    }
+
+    /* Subtle paper grain overlay */
+    .paper-texture {
+      background-image:
+        radial-gradient(rgba(255, 241, 184, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 0);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+    }
+
+    /* Ribbed / slatted lower band surface matching the uploaded card */
+    .card-slatted-surface {
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 232, 195, 0.06) 0px,
+          rgba(255, 232, 195, 0.03) 4px,
+          rgba(0, 0, 0, 0.24) 16px,
+          rgba(0, 0, 0, 0.34) 22px
+        ),
+        linear-gradient(
+          to bottom,
+          #7b121c 0%,
+          #5c0d15 24%,
+          #163b30 50%,
+          #2c1618 68%,
+          #5a0f17 85%,
+          #440910 100%
+        );
+    }
+
+    /* Envelope 3D Stage */
+    .envelope-stage {
+      perspective: 1400px;
+    }
+
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      transform-style: preserve-3d;
+    }
+
+    .envelope-opening .envelope-flap {
+      transform: rotateX(175deg);
+      opacity: 0.25;
+    }
+
+    .wax-seal {
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+    }
+
+    .envelope-opening .wax-seal {
+      transform: translate(-50%, -50%) scale(1.45) rotate(25deg);
+      opacity: 0;
+    }
+
+    .envelope-wrapper {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+    }
+
+    .envelope-opening .envelope-wrapper {
+      transform: translateY(36px) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Card Reveal */
+    .card-reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.96);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .card-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Twinkling fairy lights */
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.85);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.25);
+      }
+    }
+
+    .fairy-bulb {
+      animation: twinkle var(--dur, 2.4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    /* Slow wreath float */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .float-slow {
+      animation: gentleFloat 5s ease-in-out infinite;
+    }
+
+    /* Modal / Drawer transitions */
+    .drawer-backdrop {
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-panel {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Toast */
+    .toast-enter {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-screen p-3 sm:p-6 selection:bg-amber-400/30 selection:text-amber-100">
+
+  <!-- Full-screen falling snow canvas -->
+  <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-30"></canvas>
+
+  <!-- Subtle ambient radial glow -->
+  <div class="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(ellipse_at_top,rgba(246,226,156,0.12),transparent_60%)]"></div>
+
+  <!-- ENVELOPE SEAL-BREAK SCREEN -->
+  <section id="envelopeScreen" class="envelope-stage relative z-20 w-full max-w-md mx-auto flex flex-col items-center justify-center py-6">
+    <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-amber-200/80 mb-4 text-center">
+      A Special Holiday Greeting
+    </p>
+
+    <div id="envelopeWrapper" class="envelope-wrapper relative w-full aspect-[4/3] cursor-pointer select-none group" role="button" tabindex="0" aria-label="Open Christmas Card Envelope">
+      <!-- Shadow under envelope -->
+      <div class="absolute -bottom-5 left-1/2 -translate-x-1/2 w-[86%] h-8 rounded-full bg-black/50 blur-xl transition-all duration-500 group-hover:w-[92%] group-hover:bg-black/60"></div>
+
+      <!-- Envelope Body -->
+      <div class="relative w-full h-full rounded-2xl overflow-hidden border border-amber-300/35 shadow-[0_24px_60px_rgba(0,0,0,0.55)] bg-gradient-to-b from-[#7a1520] via-[#610e17] to-[#470910] paper-texture">
+        <!-- Inner Gold Trim -->
+        <div class="absolute inset-2.5 rounded-xl border border-amber-300/25 pointer-events-none"></div>
+
+        <!-- Bottom & Side Fold Triangles (SVG) -->
+        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 400 300" preserveAspectRatio="none">
+          <polygon points="0,0 205,162 0,300" fill="#520c14" stroke="#e5be4b" stroke-opacity="0.35" stroke-width="1.2" />
+          <polygon points="400,0 195,162 400,300" fill="#520c14" stroke="#e5be4b" stroke-opacity="0.35" stroke-width="1.2" />
+          <polygon points="0,300 200,142 400,300" fill="#6d131d" stroke="#e5be4b" stroke-opacity="0.45" stroke-width="1.5" />
+        </svg>
+
+        <!-- Recipient preview on envelope -->
+        <div class="absolute bottom-6 left-0 right-0 z-10 text-center px-4 pointer-events-none">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-amber-200/70">To</p>
+          <p id="envelopeRecipient" class="font-serif-card text-xl sm:text-2xl text-amber-100 font-semibold tracking-wide drop-shadow">
+            VALUED CUTOMERS.
+          </p>
+        </div>
+
+        <!-- Top Flap -->
+        <div class="envelope-flap absolute top-0 left-0 right-0 h-[58%] z-20">
+          <svg class="w-full h-full" viewBox="0 0 400 175" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8c1d28" />
+                <stop offset="100%" stop-color="#5c0f18" />
+              </linearGradient>
+            </defs>
+            <polygon points="0,0 400,0 200,172" fill="url(#flapGrad)" stroke="#e5be4b" stroke-opacity="0.55" stroke-width="1.6" />
+          </svg>
+        </div>
+
+        <!-- Wax Seal Button -->
+        <button
+          id="openEnvelopeBtn"
+          type="button"
+          class="wax-seal absolute top-[54%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-20 h-20 sm:w-[5.5rem] sm:h-[5.5rem] rounded-full bg-gradient-to-br from-[#e7c45b] via-[#c79827] to-[#87600e] border-2 border-amber-100/70 shadow-[0_10px_28px_rgba(0,0,0,0.55),inset_0_2px_6px_rgba(255,255,255,0.45)] flex flex-col items-center justify-center text-[#3a090f] font-bold transition-transform duration-300 hover:scale-110 active:scale-95 focus:outline-none focus:ring-4 focus:ring-amber-300/40"
+          aria-label="Break wax seal and open card"
+        >
+          <span class="text-2xl leading-none">✦</span>
+          <span class="text-[10px] uppercase tracking-[0.18em] mt-0.5 font-semibold">Open</span>
+        </button>
+      </div>
+    </div>
+
+    <p class="mt-7 text-xs sm:text-sm text-amber-100/75 text-center animate-pulse">
+      Tap the golden seal to open your card
+    </p>
+  </section>
+
+  <!-- MAIN GREETING CARD SCREEN -->
+  <main id="cardScreen" class="card-reveal relative z-20 w-full max-w-[440px] mx-auto hidden flex-col items-center gap-3 py-2">
+    <!-- Minimal Controls: Replay Envelope & Optional Chimes -->
+    <div class="w-full flex items-center justify-between gap-2 px-1">
+      <button
+        id="replayEnvelopeBtn"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-black/35 hover:bg-black/50 text-amber-100 border border-amber-300/30 backdrop-blur-md transition active:scale-95"
+      >
+        <span>✉</span>
+        <span>Envelope</span>
+      </button>
+
+      <button
+        id="musicToggleBtn"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-black/35 hover:bg-black/50 text-amber-100 border border-amber-300/30 backdrop-blur-md transition active:scale-95"
+        aria-pressed="false"
+      >
+        <span id="musicIcon">♪</span>
+        <span id="musicLabel">Chimes Off</span>
+      </button>
+    </div>
+
+    <!-- Illustrated Festive Card -->
+    <article class="relative w-full rounded-[28px] overflow-hidden border-2 border-amber-300/45 shadow-[0_28px_80px_rgba(0,0,0,0.65)] card-slatted-surface paper-texture">
+      <!-- Dedicated foreground snowfall layer inside the opened card -->
+      <canvas id="cardSnowCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
+      <!-- Ornate Inner Gold Frame -->
+      <div class="m-3 rounded-[22px] border border-amber-300/45 px-5 py-7 sm:px-7 sm:py-9 relative overflow-hidden">
+
+        <!-- Corner Gold Filigree Accents -->
+        <svg class="absolute top-2 left-2 w-11 h-11 text-amber-300/65 pointer-events-none" viewBox="0 0 60 60" fill="none">
+          <path d="M4 34 C4 14, 14 4, 34 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="M10 26 C10 15, 15 10, 26 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          <circle cx="8" cy="8" r="2.6" fill="currentColor" />
+        </svg>
+        <svg class="absolute top-2 right-2 w-11 h-11 text-amber-300/65 pointer-events-none rotate-90" viewBox="0 0 60 60" fill="none">
+          <path d="M4 34 C4 14, 14 4, 34 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="M10 26 C10 15, 15 10, 26 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          <circle cx="8" cy="8" r="2.6" fill="currentColor" />
+        </svg>
+        <svg class="absolute bottom-2 left-2 w-11 h-11 text-amber-300/65 pointer-events-none -rotate-90" viewBox="0 0 60 60" fill="none">
+          <path d="M4 34 C4 14, 14 4, 34 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="M10 26 C10 15, 15 10, 26 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          <circle cx="8" cy="8" r="2.6" fill="currentColor" />
+        </svg>
+        <svg class="absolute bottom-2 right-2 w-11 h-11 text-amber-300/65 pointer-events-none rotate-180" viewBox="0 0 60 60" fill="none">
+          <path d="M4 34 C4 14, 14 4, 34 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          <path d="M10 26 C10 15, 15 10, 26 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          <circle cx="8" cy="8" r="2.6" fill="currentColor" />
+        </svg>
+
+        <!-- Holly Wreath + Fairy Lights SVG -->
+        <div class="relative w-full max-w-[310px] mx-auto flex flex-col items-center justify-center float-slow">
+          <!-- Eyebrow Above Wreath -->
+          <span class="relative z-10 text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-amber-200/90 mb-2 text-center select-none">
+            SEASON'S GREETINGS
+          </span>
+
+          <div class="relative w-full aspect-square flex items-center justify-center">
+            <svg id="wreathSvg" class="w-full h-full overflow-visible" viewBox="0 0 360 360" aria-hidden="true">
+              <defs>
+                <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff9db" stop-opacity="1" />
+                  <stop offset="45%" stop-color="#ffd55a" stop-opacity="0.75" />
+                  <stop offset="100%" stop-color="#d4af37" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="goldWire" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f8e39c" />
+                  <stop offset="50%" stop-color="#c99b29" />
+                  <stop offset="100%" stop-color="#f4d87e" />
+                </linearGradient>
+                <linearGradient id="hollyLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2c7a5b" />
+                  <stop offset="100%" stop-color="#0f3d2c" />
+                </linearGradient>
+                <radialGradient id="berryRed" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#ff6b6b" />
+                  <stop offset="55%" stop-color="#b91c2c" />
+                  <stop offset="100%" stop-color="#5c0912" />
+                </radialGradient>
+              </defs>
+
+              <!-- Golden Wreath Ring -->
+              <circle cx="180" cy="180" r="126" fill="none" stroke="url(#goldWire)" stroke-width="5" stroke-dasharray="10 4" opacity="0.7" />
+              <circle cx="180" cy="180" r="118" fill="none" stroke="#f6e29c" stroke-opacity="0.35" stroke-width="1.2" />
+
+              <!-- Procedural Holly Leaves, Berries & Fairy Lights injected via JS -->
+              <g id="wreathElements"></g>
+
+              <!-- Top Gold Bow -->
+              <g transform="translate(180, 48)">
+                <path d="M0 4 C-24 -18, -56 -14, -52 6 C-48 22, -20 14, 0 6 Z" fill="#9c1623" stroke="#f2d272" stroke-width="2" />
+                <path d="M0 4 C24 -18, 56 -14, 52 6 C48 22, 20 14, 0 6 Z" fill="#9c1623" stroke="#f2d272" stroke-width="2" />
+                <path d="M-8 10 L-26 40 L-12 34 L-2 44 L4 12 Z" fill="#7c101b" stroke="#f2d272" stroke-width="1.5" />
+                <path d="M8 10 L26 40 L12 34 L2 44 L-4 12 Z" fill="#7c101b" stroke="#f2d272" stroke-width="1.5" />
+                <circle cx="0" cy="6" r="9" fill="url(#berryRed)" stroke="#f6e29c" stroke-width="2" />
+              </g>
+            </svg>
+
+            <!-- Center Typography strictly locked inside Wreath -->
+            <div class="absolute inset-0 flex items-center justify-center px-10 text-center pointer-events-none">
+              <div class="w-full max-w-[196px] flex flex-col items-center justify-center">
+                <h1 class="font-script gold-text text-[clamp(2.15rem,8.4vw,3.1rem)] leading-[0.94] tracking-normal -rotate-2 max-w-full">
+                  Merry Christmas
+                </h1>
+                <span class="font-serif-card text-xs italic text-amber-100/85 leading-none mt-1">
+                  and a
+                </span>
+                <p class="font-serif-card text-[clamp(1.05rem,3.6vw,1.3rem)] text-amber-100/95 mt-0.5 font-semibold tracking-wide leading-tight max-w-full">
+                  Happy New Year
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Static Greeting Copy Matching Screenshot -->
+        <div class="relative z-10 mt-3 text-center space-y-3 max-w-sm mx-auto">
+          <p class="text-xs uppercase tracking-[0.22em] text-amber-300/90 font-medium">
+            <span>TO</span>
+            <span class="text-amber-100 font-semibold ml-1">VALUED CUSTOMERS</span>
+          </p>
+
+          <p class="font-serif-card text-lg sm:text-[1.2rem] leading-relaxed text-amber-50/95 px-1">
+            Grateful thanks to our Valued Customers. Merry Christmas and a Happy New Year! Thank you for working together with us this year — we look forward to continuing our partnership ahead.
+          </p>
+
+          <div class="pt-2 flex items-center justify-center gap-2 text-xs">
+            <span class="h-px w-8 bg-amber-300/45"></span>
+            <span class="text-amber-300/90">Warm regards from</span>
+            <span class="text-amber-100 font-semibold">Merchandising Team - Timex Garments</span>
+            <span class="h-px w-8 bg-amber-300/45"></span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-8 opacity-0 pointer-events-none z-[60] px-4 py-2.5 rounded-full bg-[#1a0508]/95 border border-amber-300/50 text-amber-100 text-xs sm:text-sm font-medium shadow-2xl transition-all duration-300"
+    role="status"
+    aria-live="polite"
+  >
+    Audio unavailable on this device
+  </div>
+
+  <script>
+    (function () {
+      let snowBoostUntil = 0;
+
+      // DOM elements
+      const envelopeScreen = document.getElementById('envelopeScreen');
+      const envelopeWrapper = document.getElementById('envelopeWrapper');
+      const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+      const replayEnvelopeBtn = document.getElementById('replayEnvelopeBtn');
+      const cardScreen = document.getElementById('cardScreen');
+
+      const musicToggleBtn = document.getElementById('musicToggleBtn');
+      const musicIcon = document.getElementById('musicIcon');
+      const musicLabel = document.getElementById('musicLabel');
+      const toast = document.getElementById('toast');
+
+      let toastTimer = null;
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.remove('opacity-0', 'translate-y-8');
+        toast.classList.add('toast-enter');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('toast-enter');
+          toast.classList.add('opacity-0', 'translate-y-8');
+        }, 2600);
+      }
+
+      // Envelope open / replay logic with snowfall flurry boost
+      let isOpening = false;
+      function openCard() {
+        if (isOpening) return;
+        isOpening = true;
+        snowBoostUntil = performance.now() + 2600;
+        envelopeScreen.classList.add('envelope-opening');
+
+        setTimeout(() => {
+          envelopeScreen.classList.add('hidden');
+          cardScreen.classList.remove('hidden');
+          cardScreen.classList.add('flex');
+          requestAnimationFrame(() => {
+            cardScreen.classList.add('is-visible');
+          });
+          isOpening = false;
+        }, 680);
+      }
+
+      function replayEnvelope() {
+        cardScreen.classList.remove('is-visible');
+        setTimeout(() => {
+          cardScreen.classList.add('hidden');
+          cardScreen.classList.remove('flex');
+          envelopeScreen.classList.remove('hidden', 'envelope-opening');
+        }, 350);
+      }
+
+      openEnvelopeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openCard();
+      });
+      envelopeWrapper.addEventListener('click', openCard);
+      envelopeWrapper.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCard();
+        }
+      });
+      replayEnvelopeBtn.addEventListener('click', replayEnvelope);
+
+      // Procedurally generate holly leaves, red berries & twinkling fairy lights around wreath
+      (function buildWreath() {
+        const container = document.getElementById('wreathElements');
+        if (!container) return;
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const cx = 180;
+        const cy = 180;
+        const radius = 122;
+
+        function createEl(tag, attrs) {
+          const el = document.createElementNS(svgNS, tag);
+          for (const [k, v] of Object.entries(attrs)) {
+            el.setAttribute(k, String(v));
+          }
+          return el;
+        }
+
+        const leafCount = 24;
+        for (let i = 0; i < leafCount; i++) {
+          const angleDeg = (i / leafCount) * 360 - 90;
+          const angleRad = (angleDeg * Math.PI) / 180;
+          const lx = cx + Math.cos(angleRad) * radius;
+          const ly = cy + Math.sin(angleRad) * radius;
+
+          const g = createEl('g', {
+            transform: `translate(${lx.toFixed(1)}, ${ly.toFixed(1)}) rotate(${(angleDeg + 90).toFixed(1)})`
+          });
+
+          const leafPath = 'M0 -22 C10 -14, 15 -6, 8 0 C16 4, 14 14, 4 16 C2 22, -2 22, -4 16 C-14 14, -16 4, -8 0 C-15 -6, -10 -14, 0 -22 Z';
+          g.appendChild(createEl('path', {
+            d: leafPath,
+            fill: 'url(#hollyLeaf)',
+            stroke: '#8fd1b2',
+            'stroke-opacity': '0.38',
+            'stroke-width': '1'
+          }));
+
+          g.appendChild(createEl('line', {
+            x1: '0', y1: '-18', x2: '0', y2: '18',
+            stroke: '#d4af37',
+            'stroke-opacity': '0.45',
+            'stroke-width': '1'
+          }));
+
+          container.appendChild(g);
+        }
+
+        for (let i = 0; i < leafCount; i += 3) {
+          const angleDeg = (i / leafCount) * 360 - 90;
+          const angleRad = (angleDeg * Math.PI) / 180;
+          const bx = cx + Math.cos(angleRad) * (radius + 4);
+          const by = cy + Math.sin(angleRad) * (radius + 4);
+
+          const bg = createEl('g', { transform: `translate(${bx.toFixed(1)}, ${by.toFixed(1)})` });
+          [
+            [-4, -2],
+            [4, -2],
+            [0, 4]
+          ].forEach(([dx, dy]) => {
+            bg.appendChild(createEl('circle', {
+              cx: dx,
+              cy: dy,
+              r: '4.3',
+              fill: 'url(#berryRed)',
+              stroke: '#ffd6d6',
+              'stroke-opacity': '0.35',
+              'stroke-width': '0.6'
+            }));
+          });
+          container.appendChild(bg);
+        }
+
+        const bulbCount = 28;
+        for (let i = 0; i < bulbCount; i++) {
+          const angleDeg = (i / bulbCount) * 360 - 78;
+          const angleRad = (angleDeg * Math.PI) / 180;
+          const rBulb = i % 2 === 0 ? radius - 14 : radius + 14;
+          const x = cx + Math.cos(angleRad) * rBulb;
+          const y = cy + Math.sin(angleRad) * rBulb;
+
+          const bulbGroup = createEl('g', {
+            class: 'fairy-bulb',
+            style: `--dur: ${(1.8 + (i % 5) * 0.45).toFixed(2)}s; --delay: ${((i % 7) * 0.28).toFixed(2)}s;`
+          });
+
+          bulbGroup.appendChild(createEl('circle', {
+            cx: x.toFixed(1),
+            cy: y.toFixed(1),
+            r: '11',
+            fill: 'url(#bulbGlow)'
+          }));
+
+          bulbGroup.appendChild(createEl('circle', {
+            cx: x.toFixed(1),
+            cy: y.toFixed(1),
+            r: '3.2',
+            fill: i % 4 === 0 ? '#ffe599' : '#fff7d6'
+          }));
+
+          container.appendChild(bulbGroup);
+        }
+      })();
+
+      // Falling snow canvases (full-screen + inside opened card)
+      (function initSnow() {
+        const bgCanvas = document.getElementById('snowCanvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        const cardCanvas = document.getElementById('cardSnowCanvas');
+        const cardCtx = cardCanvas ? cardCanvas.getContext('2d') : null;
+
+        let bgWidth = 0, bgHeight = 0, bgFlakes = [];
+        let cardWidth = 0, cardHeight = 0, cardFlakes = [];
+
+        function createFlake(w, h, layerIndex, randomY = true) {
+          const depth = layerIndex === 0 ? 0.55 : layerIndex === 1 ? 1.0 : 1.45;
+          return {
+            x: Math.random() * Math.max(w, 1),
+            y: randomY ? Math.random() * Math.max(h, 1) : -12 - Math.random() * 24,
+            r: (0.9 + Math.random() * 2.1) * (0.7 + depth * 0.35),
+            speedY: (0.42 + Math.random() * 0.95) * depth,
+            drift: (Math.random() - 0.5) * 0.65 * depth,
+            phase: Math.random() * Math.PI * 2,
+            twinkleSpeed: 0.015 + Math.random() * 0.03,
+            baseAlpha: Math.min(0.95, (0.28 + Math.random() * 0.45) * (0.75 + depth * 0.2)),
+            sparkle: Math.random() > 0.72
+          };
+        }
+
+        function resizeCanvas(canvas, ctx, isCard) {
+          if (!canvas || !ctx) return { width: 0, height: 0, flakes: [] };
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const rect = isCard
+            ? canvas.getBoundingClientRect()
+            : { width: window.innerWidth, height: window.innerHeight };
+          const width = Math.max(1, Math.round(rect.width));
+          const height = Math.max(1, Math.round(rect.height));
+
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const count = isCard
+            ? Math.min(75, Math.max(32, Math.floor((width * height) / 5500)))
+            : Math.min(150, Math.max(65, Math.floor((width * height) / 8500)));
+
+          const flakes = Array.from({ length: count }, (_, i) =>
+            createFlake(width, height, i % 3, true)
+          );
+          return { width, height, flakes };
+        }
+
+        function resizeAll() {
+          const bg = resizeCanvas(bgCanvas, bgCtx, false);
+          bgWidth = bg.width;
+          bgHeight = bg.height;
+          bgFlakes = bg.flakes;
+
+          if (cardCanvas && cardCtx) {
+            const card = resizeCanvas(cardCanvas, cardCtx, true);
+            cardWidth = card.width;
+            cardHeight = card.height;
+            cardFlakes = card.flakes;
+          }
+        }
+
+        function drawLayer(ctx, width, height, flakes, speedMultiplier) {
+          if (!ctx || width <= 1 || height <= 1) return;
+          ctx.clearRect(0, 0, width, height);
+
+          for (const f of flakes) {
+            f.y += f.speedY * speedMultiplier;
+            f.phase += f.twinkleSpeed;
+            f.x += f.drift + Math.sin(f.phase) * 0.45;
+
+            if (f.y > height + 14) {
+              f.y = -12;
+              f.x = Math.random() * width;
+            }
+            if (f.x > width + 14) f.x = -12;
+            if (f.x < -14) f.x = width + 12;
+
+            const pulse = 0.72 + 0.28 * Math.sin(f.phase * 1.7);
+            const alpha = Math.min(1, f.baseAlpha * pulse);
+
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = f.sparkle
+              ? `rgba(255, 245, 204, ${alpha})`
+              : `rgba(255, 250, 238, ${alpha})`;
+            ctx.fill();
+
+            if (f.sparkle && f.r > 1.8) {
+              ctx.beginPath();
+              ctx.arc(f.x, f.y, f.r * 2.1, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(246, 226, 156, ${alpha * 0.16})`;
+              ctx.fill();
+            }
+          }
+        }
+
+        function tick() {
+          const now = performance.now();
+          const boost = now < snowBoostUntil ? 1.35 : 1.0;
+
+          drawLayer(bgCtx, bgWidth, bgHeight, bgFlakes, boost);
+
+          if (cardCanvas && cardCtx && !cardScreen.classList.contains('hidden')) {
+            const rect = cardCanvas.getBoundingClientRect();
+            const targetW = Math.max(1, Math.round(rect.width));
+            const targetH = Math.max(1, Math.round(rect.height));
+            if (Math.abs(targetW - cardWidth) > 2 || Math.abs(targetH - cardHeight) > 2) {
+              const resized = resizeCanvas(cardCanvas, cardCtx, true);
+              cardWidth = resized.width;
+              cardHeight = resized.height;
+              cardFlakes = resized.flakes;
+            }
+            drawLayer(cardCtx, cardWidth, cardHeight, cardFlakes, boost);
+          }
+
+          requestAnimationFrame(tick);
+        }
+
+        resizeAll();
+        window.addEventListener('resize', resizeAll);
+        requestAnimationFrame(tick);
+      })();
+
+      // Web Audio API gentle Christmas chime loop
+      (function initChimes() {
+        let audioCtx = null;
+        let isPlaying = false;
+        let timerId = null;
+        let step = 0;
+
+        const notes = [
+          659.25, 659.25, 659.25, 0,
+          659.25, 659.25, 659.25, 0,
+          659.25, 783.99, 523.25, 587.33,
+          659.25, 0, 0, 0,
+          698.46, 698.46, 698.46, 698.46,
+          698.46, 659.25, 659.25, 659.25,
+          659.25, 587.33, 587.33, 659.25,
+          587.33, 0, 783.99, 0
+        ];
+
+        function playBell(freq) {
+          if (!audioCtx || !freq) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const overtone = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          overtone.type = 'triangle';
+          overtone.frequency.setValueAtTime(freq * 2, now);
+
+          const overtoneGain = audioCtx.createGain();
+          overtoneGain.gain.setValueAtTime(0.02, now);
+          overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.08, now + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+
+          osc.connect(gain);
+          overtone.connect(overtoneGain);
+          overtoneGain.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          overtone.start(now);
+          osc.stop(now + 1.2);
+          overtone.stop(now + 1.2);
+        }
+
+        function startChimes() {
+          try {
+            if (!audioCtx) {
+              const AudioContext = window.AudioContext || window.webkitAudioContext;
+              audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+              audioCtx.resume();
+            }
+            isPlaying = true;
+            musicToggleBtn.setAttribute('aria-pressed', 'true');
+            musicIcon.textContent = '♫';
+            musicLabel.textContent = 'Chimes On';
+
+            playBell(notes[step % notes.length]);
+            step++;
+            timerId = setInterval(() => {
+              if (!isPlaying) return;
+              playBell(notes[step % notes.length]);
+              step++;
+            }, 380);
+          } catch (_) {
+            showToast('Audio unavailable on this device');
+          }
+        }
+
+        function stopChimes() {
+          isPlaying = false;
+          clearInterval(timerId);
+          musicToggleBtn.setAttribute('aria-pressed', 'false');
+          musicIcon.textContent = '♪';
+          musicLabel.textContent = 'Chimes Off';
+        }
+
+        musicToggleBtn.addEventListener('click', () => {
+          if (isPlaying) stopChimes();
+          else startChimes();
+        });
+      })();
+    })();
+  </script>
+</body>
+</html>
