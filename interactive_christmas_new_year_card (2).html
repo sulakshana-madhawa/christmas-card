@@ -6,10 +6,10 @@
   <title>Merry Christmas & Happy New Year</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Alex Brush, Cormorant Garamond, Inter, Noto Sans Sinhala -->
+  <!-- Google Fonts: Alex Brush, Cormorant Garamond, Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --crimson-deep: #5c0f18;
@@ -27,7 +27,7 @@
     }
 
     body {
-      font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+      font-family: 'Inter', sans-serif;
       background: radial-gradient(circle at 50% 20%, #7d1722 0%, #440a11 55%, #1d0508 100%);
       color: var(--cream);
       min-height: 100vh;
@@ -40,11 +40,7 @@
     }
 
     .font-serif-card {
-      font-family: 'Cormorant Garamond', 'Noto Sans Sinhala', serif;
-    }
-
-    .font-sinhala {
-      font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+      font-family: 'Cormorant Garamond', serif;
     }
 
     /* Gold shimmer text */
@@ -62,6 +58,27 @@
         radial-gradient(rgba(0, 0, 0, 0.14) 1px, transparent 0);
       background-size: 26px 26px;
       background-position: 0 0, 13px 13px;
+    }
+
+    /* Ribbed / slatted lower band surface matching the uploaded card */
+    .card-slatted-surface {
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255, 232, 195, 0.06) 0px,
+          rgba(255, 232, 195, 0.03) 4px,
+          rgba(0, 0, 0, 0.24) 16px,
+          rgba(0, 0, 0, 0.34) 22px
+        ),
+        linear-gradient(
+          to bottom,
+          #7b121c 0%,
+          #5c0d15 24%,
+          #163b30 50%,
+          #2c1618 68%,
+          #5a0f17 85%,
+          #440910 100%
+        );
     }
 
     /* Envelope 3D Stage */
@@ -183,11 +200,8 @@
 
         <!-- Bottom & Side Fold Triangles (SVG) -->
         <svg class="absolute inset-0 w-full h-full" viewBox="0 0 400 300" preserveAspectRatio="none">
-          <!-- Left fold -->
           <polygon points="0,0 205,162 0,300" fill="#520c14" stroke="#e5be4b" stroke-opacity="0.35" stroke-width="1.2" />
-          <!-- Right fold -->
           <polygon points="400,0 195,162 400,300" fill="#520c14" stroke="#e5be4b" stroke-opacity="0.35" stroke-width="1.2" />
-          <!-- Bottom fold -->
           <polygon points="0,300 200,142 400,300" fill="#6d131d" stroke="#e5be4b" stroke-opacity="0.45" stroke-width="1.5" />
         </svg>
 
@@ -195,7 +209,7 @@
         <div class="absolute bottom-6 left-0 right-0 z-10 text-center px-4 pointer-events-none">
           <p class="text-[11px] uppercase tracking-[0.22em] text-amber-200/70">To</p>
           <p id="envelopeRecipient" class="font-serif-card text-xl sm:text-2xl text-amber-100 font-semibold tracking-wide drop-shadow">
-            Valued Supply Partners
+            VALUED SUPPLY PARTNERS
           </p>
         </div>
 
@@ -231,74 +245,63 @@
   </section>
 
   <!-- MAIN GREETING CARD SCREEN -->
-  <main id="cardScreen" class="card-reveal relative z-20 w-full max-w-xl mx-auto hidden flex-col items-center gap-4 py-2">
-    <!-- Top Action Bar -->
-    <div class="w-full flex flex-wrap items-center justify-between gap-2 px-1">
+  <main id="cardScreen" class="card-reveal relative z-20 w-full max-w-[440px] mx-auto hidden flex-col items-center gap-3 py-2">
+    <!-- Minimal Controls: Replay Envelope & Optional Chimes -->
+    <div class="w-full flex items-center justify-between gap-2 px-1">
       <button
         id="replayEnvelopeBtn"
         type="button"
-        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-black/35 hover:bg-black/50 text-amber-100 border border-amber-300/30 backdrop-blur-md transition active:scale-95"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-black/35 hover:bg-black/50 text-amber-100 border border-amber-300/30 backdrop-blur-md transition active:scale-95"
       >
         <span>✉</span>
         <span>Envelope</span>
       </button>
 
-      <div class="flex items-center gap-2">
-        <button
-          id="musicToggleBtn"
-          type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-black/35 hover:bg-black/50 text-amber-100 border border-amber-300/30 backdrop-blur-md transition active:scale-95"
-          aria-pressed="false"
-        >
-          <span id="musicIcon">♪</span>
-          <span id="musicLabel">Chimes Off</span>
-        </button>
-
-        <button
-          id="customizeBtn"
-          type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-gradient-to-r from-[#d4af37] to-[#b5891d] hover:from-[#e5c252] hover:to-[#c79a26] text-[#2b070c] font-semibold shadow-lg transition active:scale-95"
-        >
-          <span>✎</span>
-          <span>Customize</span>
-        </button>
-      </div>
+      <button
+        id="musicToggleBtn"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-black/35 hover:bg-black/50 text-amber-100 border border-amber-300/30 backdrop-blur-md transition active:scale-95"
+        aria-pressed="false"
+      >
+        <span id="musicIcon">♪</span>
+        <span id="musicLabel">Chimes Off</span>
+      </button>
     </div>
 
     <!-- Illustrated Festive Card -->
-    <article class="relative w-full rounded-[28px] overflow-hidden border-2 border-amber-300/45 shadow-[0_28px_80px_rgba(0,0,0,0.65)] bg-gradient-to-b from-[#7a141f] via-[#630e17] to-[#3f080e] paper-texture">
+    <article class="relative w-full rounded-[28px] overflow-hidden border-2 border-amber-300/45 shadow-[0_28px_80px_rgba(0,0,0,0.65)] card-slatted-surface paper-texture">
       <!-- Dedicated foreground snowfall layer inside the opened card -->
       <canvas id="cardSnowCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20"></canvas>
-      <!-- Ornate Inner Pine Frame -->
-      <div class="m-3 sm:m-4 rounded-[22px] border border-amber-300/40 bg-gradient-to-b from-[#134231]/92 via-[#0e3427]/95 to-[#09241b]/98 px-5 py-8 sm:px-9 sm:py-11 relative overflow-hidden">
+      <!-- Ornate Inner Gold Frame -->
+      <div class="m-3 rounded-[22px] border border-amber-300/45 px-5 py-7 sm:px-7 sm:py-9 relative overflow-hidden">
 
         <!-- Corner Gold Filigree Accents -->
-        <svg class="absolute top-2 left-2 w-12 h-12 text-amber-300/50 pointer-events-none" viewBox="0 0 60 60" fill="none">
+        <svg class="absolute top-2 left-2 w-11 h-11 text-amber-300/65 pointer-events-none" viewBox="0 0 60 60" fill="none">
           <path d="M4 34 C4 14, 14 4, 34 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
           <path d="M10 26 C10 15, 15 10, 26 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-          <circle cx="8" cy="8" r="3" fill="currentColor" />
+          <circle cx="8" cy="8" r="2.6" fill="currentColor" />
         </svg>
-        <svg class="absolute top-2 right-2 w-12 h-12 text-amber-300/50 pointer-events-none rotate-90" viewBox="0 0 60 60" fill="none">
+        <svg class="absolute top-2 right-2 w-11 h-11 text-amber-300/65 pointer-events-none rotate-90" viewBox="0 0 60 60" fill="none">
           <path d="M4 34 C4 14, 14 4, 34 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
           <path d="M10 26 C10 15, 15 10, 26 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-          <circle cx="8" cy="8" r="3" fill="currentColor" />
+          <circle cx="8" cy="8" r="2.6" fill="currentColor" />
         </svg>
-        <svg class="absolute bottom-2 left-2 w-12 h-12 text-amber-300/50 pointer-events-none -rotate-90" viewBox="0 0 60 60" fill="none">
+        <svg class="absolute bottom-2 left-2 w-11 h-11 text-amber-300/65 pointer-events-none -rotate-90" viewBox="0 0 60 60" fill="none">
           <path d="M4 34 C4 14, 14 4, 34 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
           <path d="M10 26 C10 15, 15 10, 26 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-          <circle cx="8" cy="8" r="3" fill="currentColor" />
+          <circle cx="8" cy="8" r="2.6" fill="currentColor" />
         </svg>
-        <svg class="absolute bottom-2 right-2 w-12 h-12 text-amber-300/50 pointer-events-none rotate-180" viewBox="0 0 60 60" fill="none">
+        <svg class="absolute bottom-2 right-2 w-11 h-11 text-amber-300/65 pointer-events-none rotate-180" viewBox="0 0 60 60" fill="none">
           <path d="M4 34 C4 14, 14 4, 34 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
           <path d="M10 26 C10 15, 15 10, 26 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
-          <circle cx="8" cy="8" r="3" fill="currentColor" />
+          <circle cx="8" cy="8" r="2.6" fill="currentColor" />
         </svg>
 
         <!-- Holly Wreath + Fairy Lights SVG -->
-        <div class="relative w-full max-w-[340px] mx-auto pt-8 sm:pt-9 flex flex-col items-center justify-center float-slow">
-          <!-- Locked Eyebrow Above Wreath -->
-          <span class="relative z-10 text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-amber-200/90 mb-1.5 text-center select-none">
-            Season’s Greetings
+        <div class="relative w-full max-w-[310px] mx-auto flex flex-col items-center justify-center float-slow">
+          <!-- Eyebrow Above Wreath -->
+          <span class="relative z-10 text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-amber-200/90 mb-2 text-center select-none">
+            SEASON'S GREETINGS
           </span>
 
           <div class="relative w-full aspect-square flex items-center justify-center">
@@ -343,15 +346,15 @@
             </svg>
 
             <!-- Center Typography strictly locked inside Wreath -->
-            <div class="absolute inset-0 flex items-center justify-center px-10 sm:px-12 text-center pointer-events-none">
-              <div class="w-full max-w-[192px] sm:max-w-[220px] flex flex-col items-center justify-center">
-                <h1 class="font-script gold-text text-[clamp(2.05rem,8.4vw,3.2rem)] leading-[0.94] tracking-normal -rotate-2 max-w-full">
+            <div class="absolute inset-0 flex items-center justify-center px-10 text-center pointer-events-none">
+              <div class="w-full max-w-[196px] flex flex-col items-center justify-center">
+                <h1 class="font-script gold-text text-[clamp(2.15rem,8.4vw,3.1rem)] leading-[0.94] tracking-normal -rotate-2 max-w-full">
                   Merry Christmas
                 </h1>
-                <span class="font-serif-card text-[11px] sm:text-xs italic text-amber-100/85 leading-none mt-1">
+                <span class="font-serif-card text-xs italic text-amber-100/85 leading-none mt-1">
                   and a
                 </span>
-                <p class="font-serif-card text-[clamp(0.95rem,3.5vw,1.25rem)] text-amber-100/95 mt-0.5 font-semibold tracking-wide leading-tight max-w-full">
+                <p class="font-serif-card text-[clamp(1.05rem,3.6vw,1.3rem)] text-amber-100/95 mt-0.5 font-semibold tracking-wide leading-tight max-w-full">
                   Happy New Year
                 </p>
               </div>
@@ -359,189 +362,27 @@
           </div>
         </div>
 
-        <!-- Personalized Message Block -->
-        <div class="mt-4 text-center space-y-3 max-w-md mx-auto">
-          <p class="text-xs uppercase tracking-[0.22em] text-amber-300/80">
-            <span id="displaySalutation">To</span>
-            <span id="displayRecipient" class="text-amber-100 font-semibold">Valued Supply Partners</span>
+        <!-- Static Greeting Copy Matching Screenshot -->
+        <div class="relative z-10 mt-3 text-center space-y-3 max-w-sm mx-auto">
+          <p class="text-xs uppercase tracking-[0.22em] text-amber-300/90 font-medium">
+            <span>TO</span>
+            <span class="text-amber-100 font-semibold ml-1">VALUED SUPPLY PARTNERS</span>
           </p>
 
-          <div class="space-y-3 px-2">
-            <p
-              id="displayMessageSi"
-              class="font-sinhala text-sm sm:text-base leading-relaxed text-amber-100/95"
-            ></p>
-            <p
-              id="displayMessage"
-              class="font-serif-card text-lg sm:text-xl leading-relaxed text-amber-50/95"
-            >
-              Grateful thanks to our suppliers, Valued Supply Partners. Merry Christmas and a Happy New Year! Thank you for working together with us this year — we look forward to continuing our partnership ahead.
-            </p>
-          </div>
+          <p class="font-serif-card text-lg sm:text-[1.2rem] leading-relaxed text-amber-50/95 px-1">
+            Grateful thanks to our Valued Supply Partners. Merry Christmas and a Happy New Year! Thank you for working together with us this year — we look forward to continuing our partnership ahead.
+          </p>
 
-          <div class="pt-2 flex items-center justify-center gap-2 text-amber-300/75 text-xs">
-            <span class="h-px w-10 bg-amber-300/35"></span>
-            <span>Warm regards from</span>
-            <span id="displaySender" class="text-amber-100 font-semibold">Our Team</span>
-            <span class="h-px w-10 bg-amber-300/35"></span>
+          <div class="pt-2 flex items-center justify-center gap-2 text-xs">
+            <span class="h-px w-8 bg-amber-300/45"></span>
+            <span class="text-amber-300/90">Warm regards from</span>
+            <span class="text-amber-100 font-semibold">Merchandising Team - Timex Garments</span>
+            <span class="h-px w-8 bg-amber-300/45"></span>
           </div>
         </div>
       </div>
     </article>
-
-    <!-- Share Link Bar -->
-    <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-2.5 bg-black/35 border border-amber-300/30 rounded-2xl p-3 backdrop-blur-md">
-      <div class="w-full sm:flex-1 truncate text-xs text-amber-100/75 px-2" id="sharePreviewText">
-        Shareable link ready with your custom message
-      </div>
-      <button
-        id="copyShareBtn"
-        type="button"
-        class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50/15 hover:bg-amber-50/25 text-amber-100 border border-amber-300/40 transition active:scale-95"
-      >
-        <span>🔗</span>
-        <span id="copyShareLabel">Copy Share Link</span>
-      </button>
-    </div>
   </main>
-
-  <!-- CUSTOMIZE DRAWER / MODAL -->
-  <div id="customizeModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center">
-    <div id="modalBackdrop" class="drawer-backdrop fixed inset-0 bg-black/70 backdrop-blur-sm opacity-0"></div>
-
-    <div
-      id="modalPanel"
-      class="drawer-panel relative z-10 w-full sm:max-w-md max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-[#112e24] border border-amber-300/35 shadow-2xl p-6 translate-y-full sm:translate-y-4"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modalTitle"
-    >
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 id="modalTitle" class="font-serif-card text-2xl font-bold text-amber-200">
-            Customize Your Card
-          </h2>
-          <p class="text-xs text-amber-100/70">Changes update live &amp; save in your share link.</p>
-        </div>
-        <button
-          id="closeModalBtn"
-          type="button"
-          class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-amber-100 flex items-center justify-center transition"
-          aria-label="Close customize modal"
-        >
-          ✕
-        </button>
-      </div>
-
-      <form id="customizeForm" class="space-y-4">
-        <div>
-          <span class="block text-xs uppercase tracking-wider text-amber-200/85 mb-1.5">
-            Audience Preset
-          </span>
-          <div id="presetButtons" class="grid grid-cols-3 gap-2">
-            <button
-              type="button"
-              data-preset="suppliers"
-              class="preset-btn px-3 py-2 rounded-xl text-xs font-semibold border border-amber-300/35 bg-black/30 text-amber-100 hover:bg-amber-300/20 transition"
-            >
-              Suppliers
-            </button>
-            <button
-              type="button"
-              data-preset="customers"
-              class="preset-btn px-3 py-2 rounded-xl text-xs font-semibold border border-amber-300/35 bg-black/30 text-amber-100 hover:bg-amber-300/20 transition"
-            >
-              Customers
-            </button>
-            <button
-              type="button"
-              data-preset="colleagues"
-              class="preset-btn px-3 py-2 rounded-xl text-xs font-semibold border border-amber-300/35 bg-black/30 text-amber-100 hover:bg-amber-300/20 transition"
-            >
-              Colleagues
-            </button>
-          </div>
-        </div>
-
-        <div>
-          <label for="inputRecipient" class="block text-xs uppercase tracking-wider text-amber-200/85 mb-1.5">
-            Recipient / Company Name
-          </label>
-          <input
-            id="inputRecipient"
-            type="text"
-            maxlength="60"
-            class="w-full rounded-xl bg-black/35 border border-amber-300/30 px-3.5 py-2.5 text-sm text-amber-50 placeholder-amber-100/40 focus:outline-none focus:border-amber-300"
-            placeholder="e.g., Lanka Supplies (Pvt) Ltd"
-          />
-        </div>
-
-        <div>
-          <label for="inputSender" class="block text-xs uppercase tracking-wider text-amber-200/85 mb-1.5">
-            Your Name / Brand
-          </label>
-          <input
-            id="inputSender"
-            type="text"
-            maxlength="60"
-            class="w-full rounded-xl bg-black/35 border border-amber-300/30 px-3.5 py-2.5 text-sm text-amber-50 placeholder-amber-100/40 focus:outline-none focus:border-amber-300"
-            placeholder="e.g., Team Apex"
-          />
-        </div>
-
-        <div>
-          <label for="inputMessageSi" class="block text-xs uppercase tracking-wider text-amber-200/85 mb-1.5">
-            Sinhala Message
-          </label>
-          <textarea
-            id="inputMessageSi"
-            rows="3"
-            maxlength="320"
-            class="font-sinhala w-full rounded-xl bg-black/35 border border-amber-300/30 px-3.5 py-2.5 text-sm text-amber-50 placeholder-amber-100/40 focus:outline-none focus:border-amber-300 resize-none"
-            placeholder="Write your Sinhala holiday message..."
-          ></textarea>
-        </div>
-
-        <div>
-          <label for="inputMessage" class="block text-xs uppercase tracking-wider text-amber-200/85 mb-1.5">
-            English Message
-          </label>
-          <textarea
-            id="inputMessage"
-            rows="4"
-            maxlength="360"
-            class="w-full rounded-xl bg-black/35 border border-amber-300/30 px-3.5 py-2.5 text-sm text-amber-50 placeholder-amber-100/40 focus:outline-none focus:border-amber-300 resize-none"
-            placeholder="Write your holiday message..."
-          ></textarea>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 pt-2">
-          <button
-            id="resetDefaultsBtn"
-            type="button"
-            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-amber-200/80 hover:text-amber-100 hover:bg-white/10 transition"
-          >
-            Reset Default
-          </button>
-          <div class="flex items-center gap-2">
-            <button
-              id="modalCopyBtn"
-              type="button"
-              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-100/15 hover:bg-amber-100/25 text-amber-100 border border-amber-300/35 transition"
-            >
-              Copy Link
-            </button>
-            <button
-              type="submit"
-              class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-[#d4af37] to-[#b5891d] text-[#2b070c] shadow-lg transition active:scale-95"
-            >
-              Done
-            </button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <!-- Toast Notification -->
   <div
@@ -550,88 +391,11 @@
     role="status"
     aria-live="polite"
   >
-    Link copied to clipboard!
+    Audio unavailable on this device
   </div>
 
   <script>
     (function () {
-      // Preset messages for different audiences (Sinhala + English)
-      const PRESETS = {
-        suppliers: {
-          salutation: 'To',
-          to: 'Valued Supply Partners',
-          from: 'Our Team',
-          msgSi: 'ඔබ සැමට සුබ නත්තලක් සහ සෞභාග්‍යමත් නව වසරක් වේවා! මේ වසරේදී අප සමඟ ලබා දුන් විශිෂ්ට සහයෝගයට බෙහෙවින් ස්තූතියි. ඉදිරි වසරේදීත් මෙම හවුල්කාරිත්වය තවදුරටත් ශක්තිමත්ව පවත්වා ගැනීමට බලාපොරොත්තු වෙමු.',
-          msg: 'Grateful thanks to our suppliers, Valued Supply Partners. Merry Christmas and a Happy New Year! Thank you for working together with us this year — we look forward to continuing our partnership ahead.'
-        },
-        customers: {
-          salutation: 'Warmest wishes to our customers,',
-          to: 'Valued Customers',
-          from: 'Our Team',
-          msgSi: 'අපගේ හිතවත් පාරිභෝගික ඔබ සැමට සුබ නත්තලක් සහ සෞභාග්‍යමත් නව වසරක් වේවා! ඔබ අප කෙරෙහි තැබූ විශ්වාසයට හා සහයෝගයට බෙහෙවින් ස්තූතියි.',
-          msg: 'Merry Christmas and a Happy New Year! Thank you for working together with us this year — we look forward to continuing our partnership and serving you ahead.'
-        },
-        colleagues: {
-          salutation: 'Season’s greetings to',
-          to: 'Dear Colleagues',
-          from: 'Leadership & Team',
-          msgSi: 'ආදරණීය සගයන් සැමට සුබ නත්තලක් සහ සාමය, සතුට පිරි නව වසරක් වේවා! මේ වසර පුරාවට කණ්ඩායමක් ලෙස ලබා දුන් කැපවීමට හා සහයෝගයට බෙහෙවින් ස්තූතියි.',
-          msg: 'Merry Christmas and a Happy New Year! Thank you for working together with us this year — we look forward to continuing our teamwork and partnership ahead.'
-        }
-      };
-
-      const DEFAULTS = {
-        preset: 'suppliers',
-        salutation: PRESETS.suppliers.salutation,
-        to: PRESETS.suppliers.to,
-        from: PRESETS.suppliers.from,
-        msgSi: PRESETS.suppliers.msgSi,
-        msg: PRESETS.suppliers.msg
-      };
-
-      // Encode card state into URL hash for sharing
-      function encodeState(state) {
-        try {
-          const json = JSON.stringify(state);
-          const bytes = new TextEncoder().encode(json);
-          let bin = '';
-          for (let i = 0; i < bytes.length; i++) {
-            bin += String.fromCharCode(bytes[i]);
-          }
-          return 'card=' + encodeURIComponent(btoa(bin));
-        } catch (err) {
-          return '';
-        }
-      }
-
-      // Decode card state from URL hash
-      function decodeState() {
-        try {
-          const hash = window.location.hash || '';
-          const match = hash.match(/card=([^&]+)/);
-          if (!match) return { ...DEFAULTS };
-          const bin = atob(decodeURIComponent(match[1]));
-          const bytes = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) {
-            bytes[i] = bin.charCodeAt(i);
-          }
-          const parsed = JSON.parse(new TextDecoder().decode(bytes));
-          const preset = PRESETS[parsed.preset] ? parsed.preset : DEFAULTS.preset;
-          const legacyMsg = typeof parsed.msgEn === 'string' && parsed.msgEn.trim() ? parsed.msgEn.trim() : '';
-          return {
-            preset,
-            salutation: (typeof parsed.salutation === 'string' && parsed.salutation.trim()) ? parsed.salutation.trim().slice(0, 80) : PRESETS[preset].salutation,
-            to: (typeof parsed.to === 'string' && parsed.to.trim()) ? parsed.to.trim().slice(0, 60) : PRESETS[preset].to,
-            from: (typeof parsed.from === 'string' && parsed.from.trim()) ? parsed.from.trim().slice(0, 60) : DEFAULTS.from,
-            msgSi: (typeof parsed.msgSi === 'string') ? parsed.msgSi.trim().slice(0, 320) : PRESETS[preset].msgSi,
-            msg: (typeof parsed.msg === 'string' && parsed.msg.trim()) ? parsed.msg.trim().slice(0, 360) : (legacyMsg ? legacyMsg.slice(0, 360) : PRESETS[preset].msg)
-          };
-        } catch (err) {
-          return { ...DEFAULTS };
-        }
-      }
-
-      let state = decodeState();
       let snowBoostUntil = 0;
 
       // DOM elements
@@ -641,30 +405,6 @@
       const replayEnvelopeBtn = document.getElementById('replayEnvelopeBtn');
       const cardScreen = document.getElementById('cardScreen');
 
-      const envelopeRecipient = document.getElementById('envelopeRecipient');
-      const displaySalutation = document.getElementById('displaySalutation');
-      const displayRecipient = document.getElementById('displayRecipient');
-      const displaySender = document.getElementById('displaySender');
-      const displayMessageSi = document.getElementById('displayMessageSi');
-      const displayMessage = document.getElementById('displayMessage');
-      const sharePreviewText = document.getElementById('sharePreviewText');
-
-      const customizeBtn = document.getElementById('customizeBtn');
-      const customizeModal = document.getElementById('customizeModal');
-      const modalBackdrop = document.getElementById('modalBackdrop');
-      const modalPanel = document.getElementById('modalPanel');
-      const closeModalBtn = document.getElementById('closeModalBtn');
-      const customizeForm = document.getElementById('customizeForm');
-      const presetButtons = Array.from(document.querySelectorAll('.preset-btn'));
-      const inputRecipient = document.getElementById('inputRecipient');
-      const inputSender = document.getElementById('inputSender');
-      const inputMessageSi = document.getElementById('inputMessageSi');
-      const inputMessage = document.getElementById('inputMessage');
-      const resetDefaultsBtn = document.getElementById('resetDefaultsBtn');
-      const modalCopyBtn = document.getElementById('modalCopyBtn');
-
-      const copyShareBtn = document.getElementById('copyShareBtn');
-      const copyShareLabel = document.getElementById('copyShareLabel');
       const musicToggleBtn = document.getElementById('musicToggleBtn');
       const musicIcon = document.getElementById('musicIcon');
       const musicLabel = document.getElementById('musicLabel');
@@ -681,40 +421,6 @@
           toast.classList.add('opacity-0', 'translate-y-8');
         }, 2600);
       }
-
-      // Render state values to envelope and card
-      function renderCard(syncHash = true) {
-        envelopeRecipient.textContent = state.to;
-        displaySalutation.textContent = state.salutation;
-        displayRecipient.textContent = state.to;
-        displaySender.textContent = state.from;
-        displayMessage.textContent = state.msg;
-
-        if (state.msgSi && state.msgSi.trim()) {
-          displayMessageSi.textContent = state.msgSi.trim();
-          displayMessageSi.classList.remove('hidden');
-        } else {
-          displayMessageSi.textContent = '';
-          displayMessageSi.classList.add('hidden');
-        }
-
-        presetButtons.forEach((btn) => {
-          const active = btn.dataset.preset === state.preset;
-          btn.classList.toggle('bg-amber-300/25', active);
-          btn.classList.toggle('border-amber-300', active);
-          btn.classList.toggle('text-amber-200', active);
-        });
-
-        if (syncHash) {
-          const encoded = encodeState(state);
-          if (encoded) {
-            history.replaceState(null, '', '#' + encoded);
-          }
-        }
-        sharePreviewText.textContent = `${state.preset.toUpperCase()} · For ${state.to} · From ${state.from}`;
-      }
-
-      renderCard(false);
 
       // Envelope open / replay logic with snowfall flurry boost
       let isOpening = false;
@@ -984,7 +690,7 @@
         requestAnimationFrame(tick);
       })();
 
-      // Web Audio API gentle Christmas chime loop (Jingle Bells / festive arpeggio)
+      // Web Audio API gentle Christmas chime loop
       (function initChimes() {
         let audioCtx = null;
         let isPlaying = false;
@@ -1055,7 +761,7 @@
               playBell(notes[step % notes.length]);
               step++;
             }, 380);
-          } catch (err) {
+          } catch (_) {
             showToast('Audio unavailable on this device');
           }
         }
@@ -1073,134 +779,6 @@
           else startChimes();
         });
       })();
-
-      // Customize modal controls
-      function syncFormToState() {
-        inputRecipient.value = state.to;
-        inputSender.value = state.from;
-        inputMessageSi.value = state.msgSi || '';
-        inputMessage.value = state.msg;
-      }
-
-      function openModal() {
-        syncFormToState();
-
-        customizeModal.classList.remove('hidden');
-        customizeModal.classList.add('flex');
-        requestAnimationFrame(() => {
-          modalBackdrop.classList.remove('opacity-0');
-          modalPanel.classList.remove('translate-y-full', 'sm:translate-y-4');
-        });
-      }
-
-      function closeModal() {
-        modalBackdrop.classList.add('opacity-0');
-        modalPanel.classList.add('translate-y-full', 'sm:translate-y-4');
-        setTimeout(() => {
-          customizeModal.classList.add('hidden');
-          customizeModal.classList.remove('flex');
-        }, 280);
-      }
-
-      function applyInputsToState() {
-        state = {
-          ...state,
-          to: inputRecipient.value.trim() || PRESETS[state.preset]?.to || DEFAULTS.to,
-          from: inputSender.value.trim() || DEFAULTS.from,
-          msgSi: inputMessageSi.value.trim().slice(0, 320),
-          msg: inputMessage.value.trim() || PRESETS[state.preset]?.msg || DEFAULTS.msg
-        };
-        renderCard(true);
-      }
-
-      presetButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const key = btn.dataset.preset;
-          const preset = PRESETS[key];
-          if (!preset) return;
-          state = {
-            preset: key,
-            salutation: preset.salutation,
-            to: preset.to,
-            from: inputSender.value.trim() || state.from || preset.from,
-            msgSi: preset.msgSi,
-            msg: preset.msg
-          };
-          syncFormToState();
-          renderCard(true);
-          showToast(`Applied ${key} preset`);
-        });
-      });
-
-      customizeBtn.addEventListener('click', openModal);
-      closeModalBtn.addEventListener('click', closeModal);
-      modalBackdrop.addEventListener('click', closeModal);
-
-      inputRecipient.addEventListener('input', applyInputsToState);
-      inputSender.addEventListener('input', applyInputsToState);
-      inputMessageSi.addEventListener('input', applyInputsToState);
-      inputMessage.addEventListener('input', applyInputsToState);
-
-      resetDefaultsBtn.addEventListener('click', () => {
-        state = { ...DEFAULTS };
-        syncFormToState();
-        renderCard(true);
-        showToast('Reset to default partner greeting');
-      });
-
-      customizeForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        applyInputsToState();
-        closeModal();
-        showToast('Card updated!');
-      });
-
-      // Clipboard copy with iframe-safe fallback
-      function copyShareLink() {
-        renderCard(true);
-        const url = window.location.href;
-
-        const onSuccess = () => {
-          copyShareLabel.textContent = 'Copied!';
-          showToast('Share link copied to clipboard!');
-          setTimeout(() => {
-            copyShareLabel.textContent = 'Copy Share Link';
-          }, 2000);
-        };
-
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = url;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          const ok = document.execCommand('copy');
-          document.body.removeChild(ta);
-          if (ok) {
-            onSuccess();
-            return;
-          }
-        } catch (_) {}
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(onSuccess).catch(() => {
-            showToast('Copy the link from your address bar');
-          });
-        } else {
-          showToast('Copy the link from your address bar');
-        }
-      }
-
-      copyShareBtn.addEventListener('click', copyShareLink);
-      modalCopyBtn.addEventListener('click', copyShareLink);
-
-      // Sync if user navigates hash history
-      window.addEventListener('hashchange', () => {
-        state = decodeState();
-        renderCard(false);
-      });
     })();
   </script>
 </body>
